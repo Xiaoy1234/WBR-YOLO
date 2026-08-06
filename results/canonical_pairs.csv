@@ -1,0 +1,6 @@
+﻿pair,desc,delta_map50-95,ci95_lo,ci95_hi,significant
+V02_p2_s42 - V01_baseline_s42,P2 净效应,-0.0137,-0.0199,-0.0034,yes
+V12_fsca_s42 - V02_p2_s42,WBR 修复 P2,+0.0127,+0.0032,+0.0199,yes
+V12_fsca_s42 - V01_baseline_s42,WBR-YOLO vs 基线(净),-0.0010,-0.0041,+0.0027,no
+V17_fsca_noband_s42 - V02_p2_s42,固定频带缩放（no-band）vs P2,+0.0143,+0.0069,+0.0207,yes
+V21_fsca_nop2_s42 - V01_baseline_s42,WBR@P3 无P2(pilot),-0.0085,-0.0127,-0.0019,yes

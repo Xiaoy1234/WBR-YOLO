@@ -1,0 +1,256 @@
+{
+  "runs": {
+    "V01_baseline_s42": {
+      "mAP50-95": 0.2763,
+      "mAP50": 0.4607,
+      "mAP75": 0.2836,
+      "AP_small": 0.172,
+      "AP_medium": 0.393,
+      "AP_large": 0.5016,
+      "per_class": {
+        "pedestrian": {
+          "AP": 0.214,
+          "AP_small": 0.1762
+        },
+        "people": {
+          "AP": 0.1244,
+          "AP_small": 0.113
+        },
+        "bicycle": {
+          "AP": 0.1177,
+          "AP_small": 0.086
+        },
+        "car": {
+          "AP": 0.5399,
+          "AP_small": 0.4135
+        },
+        "van": {
+          "AP": 0.2966,
+          "AP_small": 0.186
+        },
+        "truck": {
+          "AP": 0.3955,
+          "AP_small": 0.1426
+        },
+        "tricycle": {
+          "AP": 0.1983,
+          "AP_small": 0.1311
+        },
+        "awning-tricycle": {
+          "AP": 0.1577,
+          "AP_small": 0.0971
+        },
+        "bus": {
+          "AP": 0.4896,
+          "AP_small": 0.1711
+        },
+        "motor": {
+          "AP": 0.2296,
+          "AP_small": 0.2031
+        }
+      }
+    },
+    "V02_p2_s42": {
+      "mAP50-95": 0.2626,
+      "mAP50": 0.4547,
+      "mAP75": 0.2659,
+      "AP_small": 0.165,
+      "AP_medium": 0.3735,
+      "AP_large": 0.4757,
+      "per_class": {
+        "pedestrian": {
+          "AP": 0.2116,
+          "AP_small": 0.1746
+        },
+        "people": {
+          "AP": 0.1357,
+          "AP_small": 0.1251
+        },
+        "bicycle": {
+          "AP": 0.1157,
+          "AP_small": 0.0889
+        },
+        "car": {
+          "AP": 0.5203,
+          "AP_small": 0.3941
+        },
+        "van": {
+          "AP": 0.293,
+          "AP_small": 0.1929
+        },
+        "truck": {
+          "AP": 0.3542,
+          "AP_small": 0.1276
+        },
+        "tricycle": {
+          "AP": 0.183,
+          "AP_small": 0.1098
+        },
+        "awning-tricycle": {
+          "AP": 0.15,
+          "AP_small": 0.0749
+        },
+        "bus": {
+          "AP": 0.4355,
+          "AP_small": 0.1593
+        },
+        "motor": {
+          "AP": 0.2272,
+          "AP_small": 0.2024
+        }
+      }
+    },
+    "V12_fsca_s42": {
+      "mAP50-95": 0.2753,
+      "mAP50": 0.4606,
+      "mAP75": 0.2827,
+      "AP_small": 0.1705,
+      "AP_medium": 0.3849,
+      "AP_large": 0.5016,
+      "per_class": {
+        "pedestrian": {
+          "AP": 0.223,
+          "AP_small": 0.1856
+        },
+        "people": {
+          "AP": 0.1372,
+          "AP_small": 0.1297
+        },
+        "bicycle": {
+          "AP": 0.119,
+          "AP_small": 0.0882
+        },
+        "car": {
+          "AP": 0.537,
+          "AP_small": 0.4126
+        },
+        "van": {
+          "AP": 0.2966,
+          "AP_small": 0.1823
+        },
+        "truck": {
+          "AP": 0.3818,
+          "AP_small": 0.128
+        },
+        "tricycle": {
+          "AP": 0.2027,
+          "AP_small": 0.1326
+        },
+        "awning-tricycle": {
+          "AP": 0.1577,
+          "AP_small": 0.0887
+        },
+        "bus": {
+          "AP": 0.467,
+          "AP_small": 0.1511
+        },
+        "motor": {
+          "AP": 0.231,
+          "AP_small": 0.2065
+        }
+      }
+    },
+    "V17_fsca_noband_s42": {
+      "mAP50-95": 0.277,
+      "mAP50": 0.4627,
+      "mAP75": 0.2842,
+      "AP_small": 0.1758,
+      "AP_medium": 0.3864,
+      "AP_large": 0.4845,
+      "per_class": {
+        "pedestrian": {
+          "AP": 0.2238,
+          "AP_small": 0.189
+        },
+        "people": {
+          "AP": 0.1363,
+          "AP_small": 0.1299
+        },
+        "bicycle": {
+          "AP": 0.1159,
+          "AP_small": 0.0882
+        },
+        "car": {
+          "AP": 0.5457,
+          "AP_small": 0.4246
+        },
+        "van": {
+          "AP": 0.295,
+          "AP_small": 0.183
+        },
+        "truck": {
+          "AP": 0.378,
+          "AP_small": 0.1402
+        },
+        "tricycle": {
+          "AP": 0.2057,
+          "AP_small": 0.1254
+        },
+        "awning-tricycle": {
+          "AP": 0.1611,
+          "AP_small": 0.097
+        },
+        "bus": {
+          "AP": 0.4725,
+          "AP_small": 0.1691
+        },
+        "motor": {
+          "AP": 0.2356,
+          "AP_small": 0.2117
+        }
+      }
+    }
+  },
+  "pairs": {
+    "V02_p2_s42 − V01_baseline_s42": {
+      "delta_point": -0.0137,
+      "ci95": [
+        -0.0199,
+        -0.0034
+      ],
+      "significant": true,
+      "nboot": 1000,
+      "n_seq": 61
+    },
+    "V12_fsca_s42 − V02_p2_s42": {
+      "delta_point": 0.0127,
+      "ci95": [
+        0.0032,
+        0.0199
+      ],
+      "significant": true,
+      "nboot": 1000,
+      "n_seq": 61
+    },
+    "V12_fsca_s42 − V01_baseline_s42": {
+      "delta_point": -0.001,
+      "ci95": [
+        -0.0041,
+        0.0027
+      ],
+      "significant": false,
+      "nboot": 1000,
+      "n_seq": 61
+    },
+    "V17_fsca_noband_s42 − V02_p2_s42": {
+      "delta_point": 0.0144,
+      "ci95": [
+        0.0069,
+        0.0207
+      ],
+      "significant": true,
+      "nboot": 1000,
+      "n_seq": 61
+    },
+    "V17_fsca_noband_s42 − V01_baseline_s42": {
+      "delta_point": 0.0007,
+      "ci95": [
+        -0.0043,
+        0.0062
+      ],
+      "significant": false,
+      "nboot": 1000,
+      "n_seq": 61
+    }
+  }
+}

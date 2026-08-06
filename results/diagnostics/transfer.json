@@ -1,0 +1,158 @@
+{
+  "pretrained": "yolo11m.pt",
+  "pretrained_tensors": 649,
+  "pretrained_params_M": 20.16,
+  "configs": {
+    "yolo11m-p2.yaml": {
+      "model_tensors": 803,
+      "transferred_tensors": 427,
+      "model_params_M": 20.6,
+      "transferred_params_M": 12.57,
+      "zero_transfer_layers": [
+        "model.23",
+        "model.25",
+        "model.26",
+        "model.28",
+        "model.29"
+      ],
+      "partial_transfer_layers": {
+        "model.19": "9/54",
+        "model.20": "1/6",
+        "model.22": "9/54"
+      }
+    },
+    "yolo11m-p2-mca.yaml": {
+      "model_tensors": 826,
+      "transferred_tensors": 417,
+      "model_params_M": 20.66,
+      "transferred_params_M": 12.57,
+      "zero_transfer_layers": [
+        "model.20",
+        "model.21",
+        "model.23",
+        "model.24",
+        "model.26",
+        "model.27",
+        "model.29",
+        "model.30"
+      ],
+      "partial_transfer_layers": {
+        "model.19": "9/54"
+      }
+    },
+    "yolo11m-p2-fsca.yaml": {
+      "model_tensors": 824,
+      "transferred_tensors": 417,
+      "model_params_M": 20.63,
+      "transferred_params_M": 12.57,
+      "zero_transfer_layers": [
+        "model.20",
+        "model.21",
+        "model.23",
+        "model.24",
+        "model.26",
+        "model.27",
+        "model.29",
+        "model.30"
+      ],
+      "partial_transfer_layers": {
+        "model.19": "9/54"
+      }
+    },
+    "yolo11m-p2-fsca-nofreq.yaml": {
+      "model_tensors": 824,
+      "transferred_tensors": 417,
+      "model_params_M": 20.63,
+      "transferred_params_M": 12.57,
+      "zero_transfer_layers": [
+        "model.20",
+        "model.21",
+        "model.23",
+        "model.24",
+        "model.26",
+        "model.27",
+        "model.29",
+        "model.30"
+      ],
+      "partial_transfer_layers": {
+        "model.19": "9/54"
+      }
+    },
+    "yolo11m-p2-fsca-gate.yaml": {
+      "model_tensors": 824,
+      "transferred_tensors": 417,
+      "model_params_M": 20.63,
+      "transferred_params_M": 12.57,
+      "zero_transfer_layers": [
+        "model.20",
+        "model.21",
+        "model.23",
+        "model.24",
+        "model.26",
+        "model.27",
+        "model.29",
+        "model.30"
+      ],
+      "partial_transfer_layers": {
+        "model.19": "9/54"
+      }
+    },
+    "yolo11m-p2-fsca-hionly.yaml": {
+      "model_tensors": 824,
+      "transferred_tensors": 417,
+      "model_params_M": 20.63,
+      "transferred_params_M": 12.57,
+      "zero_transfer_layers": [
+        "model.20",
+        "model.21",
+        "model.23",
+        "model.24",
+        "model.26",
+        "model.27",
+        "model.29",
+        "model.30"
+      ],
+      "partial_transfer_layers": {
+        "model.19": "9/54"
+      }
+    },
+    "yolo11m-p2-fsca-loonly.yaml": {
+      "model_tensors": 824,
+      "transferred_tensors": 417,
+      "model_params_M": 20.63,
+      "transferred_params_M": 12.57,
+      "zero_transfer_layers": [
+        "model.20",
+        "model.21",
+        "model.23",
+        "model.24",
+        "model.26",
+        "model.27",
+        "model.29",
+        "model.30"
+      ],
+      "partial_transfer_layers": {
+        "model.19": "9/54"
+      }
+    },
+    "yolo11m-p2-fsca-noband.yaml": {
+      "model_tensors": 822,
+      "transferred_tensors": 417,
+      "model_params_M": 20.63,
+      "transferred_params_M": 12.57,
+      "zero_transfer_layers": [
+        "model.20",
+        "model.21",
+        "model.23",
+        "model.24",
+        "model.26",
+        "model.27",
+        "model.29",
+        "model.30"
+      ],
+      "partial_transfer_layers": {
+        "model.19": "9/54"
+      }
+    }
+  }
+}

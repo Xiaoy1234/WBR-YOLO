@@ -1,0 +1,72 @@
+{
+  "gamma_values": {
+    "V12_fsca_s1": {
+      "best": {
+        "model.20.g_lo": 0.5352,
+        "model.20.g_hi": 0.8696
+      },
+      "last": {
+        "model.20.g_lo": 0.5786,
+        "model.20.g_hi": 0.8726
+      }
+    },
+    "V12_fsca_s42": {
+      "best": {
+        "model.20.g_lo": 0.519,
+        "model.20.g_hi": 0.8135
+      },
+      "last": {
+        "model.20.g_lo": 0.5815,
+        "model.20.g_hi": 0.8208
+      }
+    },
+    "V13_fsca_nofreq_s42": {
+      "best": {
+        "model.20.g_lo": 1.0,
+        "model.20.g_hi": 1.0
+      },
+      "last": {
+        "model.20.g_lo": 1.0,
+        "model.20.g_hi": 1.0
+      }
+    },
+    "V14_fsca_gate_s42": {
+      "best": {
+        "model.20.g_lo": 0.5317,
+        "model.20.g_hi": 0.7808
+      },
+      "last": {
+        "model.20.g_lo": 0.5547,
+        "model.20.g_hi": 0.7822
+      }
+    },
+    "V15_fsca_hionly_s42": {
+      "best": {
+        "model.20.g_lo": 0.48,
+        "model.20.g_hi": 0.8281
+      },
+      "last": {
+        "model.20.g_lo": 0.5444,
+        "model.20.g_hi": 0.8379
+      }
+    },
+    "V16_fsca_loonly_s42": {
+      "best": {
+        "model.20.g_lo": 0.5215,
+        "model.20.g_hi": 0.8267
+      },
+      "last": {
+        "model.20.g_lo": 0.5933,
+        "model.20.g_hi": 0.8477
+      }
+    },
+    "V17_fsca_noband_s42": {
+      "best": "无 γ（no_band 或非 FSCA）",
+      "last": "无 γ（no_band 或非 FSCA）"
+    }
+  },
+  "optimizer_grouping": {
+    "model.20.g_lo": "g0(权重, 带衰减 wd=5e-4)",
+    "model.20.g_hi": "g0(权重, 带衰减 wd=5e-4)"
+  }
+}
