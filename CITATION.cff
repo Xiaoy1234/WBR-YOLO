@@ -21,7 +21,7 @@ authors:
     given-names: David
     email: david.bassir@utbm.fr
 license: AGPL-3.0-only
-repository-code: "https://github.com/OWNER/WBR-YOLO"
+repository-code: "https://github.com/Xiaoy1234/WBR-YOLO"
 keywords:
   - object detection
   - UAV imagery
