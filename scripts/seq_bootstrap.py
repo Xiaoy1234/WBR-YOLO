@@ -36,10 +36,19 @@ import contextlib
 import io
 import os
 import random
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+
+# Running "python scripts/eval_testdev.py" places scripts/ on sys.path but not the
+# repository root, so the wbr_yolo package -- needed to register the custom module
+# before a WBR checkpoint can be unpickled -- would not be importable. Add the root
+# explicitly so the entry points work from any working directory.
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 VISDRONE_NAMES = [
     "pedestrian", "people", "bicycle", "car", "van",
