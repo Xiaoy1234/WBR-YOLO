@@ -1,6 +1,8 @@
 ultralytics==8.4.37
-numpy
-pandas
-pyyaml
-pycocotools
-thop
+numpy==2.2.6
+pandas==2.3.3
+PyYAML==6.0.3
+Pillow==12.1.1
+pycocotools==2.0.11
+scipy==1.15.3
+thop==0.1.1.post2209072238

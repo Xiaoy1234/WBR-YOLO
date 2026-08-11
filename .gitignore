@@ -9,6 +9,8 @@ venv/
 datasets/
 runs/
 runs_*/
+preds_cache/
+*_testdev.json
 weights/
 *.pt
 *.pth

@@ -32,5 +32,5 @@ mosaic: 1.0
 mixup: 0.15
 copy_paste: 0.3
 test_time_augmentation: false
-max_det_pycocotools: 100
-max_det_ultralytics: 300
+cocoeval_max_dets_per_image_category: 100  # COCOeval with useCats=1
+prediction_max_det_class_agnostic_per_image: 300

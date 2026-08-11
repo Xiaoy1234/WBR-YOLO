@@ -1,4 +1,4 @@
-# YOLO11m + P2 detection head (4 scales: P2/4, P3/8, P4/16, P5/32). nc=3.
+# YOLO11m + P2 detection head (4 scales: P2/4, P3/8, P4/16, P5/32). nc=10 for VisDrone.
 # Ported from yolov8m-p2 onto the YOLO11 backbone (C3k2 blocks + C2PSA at backbone end).
 # Backbone feature taps: P2=layer2, P3=layer4, P4=layer6, P5=layer10 (C2PSA).
 nc: 10

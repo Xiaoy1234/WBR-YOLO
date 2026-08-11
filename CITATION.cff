@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this software or its derived results, please cite the associated manuscript."
-title: "WBR-YOLO: Stability Evaluation of P2 and Wavelet Band Reconstruction"
+message: "If you use this software or its derived results, please cite the associated manuscript, Empirical Resolution Limits in High-Resolution UAV Small-Object Detection."
+title: "WBR-YOLO: Reproducibility Package for Empirical Resolution Limits in High-Resolution UAV Small-Object Detection"
 type: software
-version: 0.1.0
-date-released: 2026-08-06
+version: "1.0-eval-scripts"
+date-released: 2026-08-07
 authors:
   - family-names: Chen
     given-names: Mengyao
@@ -28,3 +28,20 @@ keywords:
   - small objects
   - YOLO11
   - wavelet band reconstruction
+  - reproducibility
+  - evaluation workflows
+preferred-citation:
+  type: article
+  title: "Empirical Resolution Limits in High-Resolution UAV Small-Object Detection: Seed Variability, Evaluation Workflows, and a Stride-4 P2 Case Study"
+  year: 2026
+  authors:
+    - family-names: Chen
+      given-names: Mengyao
+    - family-names: Guo
+      given-names: Baohua
+    - family-names: Zhang
+      given-names: Jingyu
+    - family-names: Zhao
+      given-names: Haoyang
+    - family-names: Bassir
+      given-names: David

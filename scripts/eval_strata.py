@@ -118,7 +118,9 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     images = S.list_images(args.images)
-    gt_dict, img_seq = S.build_gt(images)
+    strict_split = not args.allow_nonstandard_split
+    gt_dict, img_seq = S.build_gt(images, strict_labels=strict_split)
+    S.validate_visdrone_testdev(images, img_seq, strict=strict_split)
     print(f"=== VisDrone test-dev: {len(images)} images / "
           f"{len(set(img_seq.values()))} sequences ===")
     print(f"    evaluator=pycocotools  maxDets={args.max_dets}  N_boot={args.nboot}")
@@ -146,7 +148,10 @@ def main():
     runs = sorted({r for p in PAIRS for r in p[:2]})
     evs = {}
     for r in runs:
-        preds = S.load_or_predict(r, images, args.cache, args.runs, imgsz=args.imgsz)
+        preds = S.load_or_predict(
+            r, images, args.cache, args.runs, imgsz=args.imgsz,
+            max_det=args.prediction_max_det, scoring_max_dets=args.max_dets,
+        )
         evs[r] = S.make_eval(gt_dict, preds, max_dets=args.max_dets)
         print(f"      {r} ok")
 

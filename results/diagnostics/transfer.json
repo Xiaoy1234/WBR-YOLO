@@ -2,6 +2,15 @@
   "pretrained": "yolo11m.pt",
   "pretrained_tensors": 649,
   "pretrained_params_M": 20.16,
+  "legacy_config_filename_mapping": {
+    "yolo11m-p2-fsca.yaml": "yolo11m-p2-wbr.yaml",
+    "yolo11m-p2-fsca-nofreq.yaml": "yolo11m-p2-wbr-no-freq.yaml",
+    "yolo11m-p2-fsca-gate.yaml": "yolo11m-p2-wbr-gate.yaml",
+    "yolo11m-p2-fsca-hionly.yaml": "yolo11m-p2-wbr-hi-only.yaml",
+    "yolo11m-p2-fsca-loonly.yaml": "yolo11m-p2-wbr-lo-only.yaml",
+    "yolo11m-p2-fsca-noband.yaml": "yolo11m-p2-wbr-no-band.yaml",
+    "yolo11m-p3-fsca.yaml": "yolo11m-p3-wbr.yaml"
+  },
   "configs": {
     "yolo11m-p2.yaml": {
       "model_tensors": 803,

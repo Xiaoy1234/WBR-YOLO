@@ -1,4 +1,5 @@
 {
+  "legacy_warning": "Exploratory legacy diagnostics only. The mde block below is a two-run training-log dispersion estimate combined with a normal approximation; it is not the matched three-seed AP50-95 analysis and must not be cited. Use ../empirical_resolution.json for the formal matched-seed calculation.",
   "pairs": {
     "V12_fsca_s42 vs V12_fsca_s1": {
       "metrics/mAP50-95(B)": {

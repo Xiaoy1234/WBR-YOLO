@@ -1,0 +1,70 @@
+{
+  "n_random_resamples_checked": 5,
+  "bootstrap_indices_zero_based": [
+    202,
+    299,
+    518,
+    579,
+    666
+  ],
+  "selection_seed": 1592639732,
+  "tolerance": 1e-06,
+  "max_absolute_diff": 6.978157252035544e-08,
+  "max_absolute_diff_by_metric": {
+    "AP50-95": 6.978157252035544e-08,
+    "AP50": 2.9479484853212057e-08,
+    "AP_S": 6.814956657330562e-08
+  },
+  "checks": [
+    {
+      "bootstrap_index": 202,
+      "absolute_diff": {
+        "AP50-95": 1.8975317428449046e-09,
+        "AP50": 0.0,
+        "AP_S": 5.551115123125783e-17
+      }
+    },
+    {
+      "bootstrap_index": 299,
+      "absolute_diff": {
+        "AP50-95": 0.0,
+        "AP50": 0.0,
+        "AP_S": 0.0
+      }
+    },
+    {
+      "bootstrap_index": 518,
+      "absolute_diff": {
+        "AP50-95": 6.978157252035544e-08,
+        "AP50": 2.9479484853212057e-08,
+        "AP_S": 1.8785584005032163e-08
+      }
+    },
+    {
+      "bootstrap_index": 579,
+      "absolute_diff": {
+        "AP50-95": 1.9425990205323984e-08,
+        "AP50": 0.0,
+        "AP_S": 0.0
+      }
+    },
+    {
+      "bootstrap_index": 666,
+      "absolute_diff": {
+        "AP50-95": 6.791961648655587e-08,
+        "AP50": 2.487266181905312e-08,
+        "AP_S": 6.814956657330562e-08
+      }
+    }
+  ],
+  "validation_run": "V01_baseline_s1",
+  "metrics": [
+    "AP50-95",
+    "AP50",
+    "AP_S"
+  ],
+  "max_dets": 100,
+  "n_boot_population": 1000,
+  "bootstrap_seed": 42,
+  "method": "weighted sequence multiplicities versus expanded image positions"
+}

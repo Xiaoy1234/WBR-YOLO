@@ -16,9 +16,29 @@ from ultralytics import YOLO  # noqa: E402
 MODEL_CONFIGS = {
     "baseline": None,
     "p2": ROOT / "configs" / "models" / "yolo11m-p2.yaml",
+    "mca": ROOT / "configs" / "models" / "yolo11m-p2-mca.yaml",
     "wbr": ROOT / "configs" / "models" / "yolo11m-p2-wbr.yaml",
-    "wbr-no-band": ROOT / "configs" / "models" / "yolo11m-p2-wbr-no-band.yaml",
     "wbr-no-freq": ROOT / "configs" / "models" / "yolo11m-p2-wbr-no-freq.yaml",
+    "wbr-gate": ROOT / "configs" / "models" / "yolo11m-p2-wbr-gate.yaml",
+    "wbr-hi-only": ROOT / "configs" / "models" / "yolo11m-p2-wbr-hi-only.yaml",
+    "wbr-lo-only": ROOT / "configs" / "models" / "yolo11m-p2-wbr-lo-only.yaml",
+    "wbr-no-band": ROOT / "configs" / "models" / "yolo11m-p2-wbr-no-band.yaml",
+    "wbr-p3": ROOT / "configs" / "models" / "yolo11m-p3-wbr.yaml",
+}
+
+# Preserve the immutable identifiers used by the archived caches and result tables.
+# The evaluation entry points look for <run_base>_s<seed> exactly.
+RUN_BASES = {
+    "baseline": "V01_baseline",
+    "p2": "V02_p2",
+    "mca": "V08_mca",
+    "wbr": "V12_fsca",
+    "wbr-no-freq": "V13_fsca_nofreq",
+    "wbr-gate": "V14_fsca_gate",
+    "wbr-hi-only": "V15_fsca_hionly",
+    "wbr-lo-only": "V16_fsca_loonly",
+    "wbr-no-band": "V17_fsca_noband",
+    "wbr-p3": "V21_fsca_nop2",
 }
 
 
@@ -51,7 +71,7 @@ def main() -> None:
         device=args.device,
         workers=8,
         project=args.project,
-        name=f"{args.model}-s{args.seed}",
+        name=f"{RUN_BASES[args.model]}_s{args.seed}",
         exist_ok=False,
         optimizer="SGD",
         seed=args.seed,

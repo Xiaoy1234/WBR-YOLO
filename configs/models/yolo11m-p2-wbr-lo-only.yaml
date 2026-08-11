@@ -1,7 +1,7 @@
-# YOLO11m-p2 + WBR (Frequency-Spatial Cross-Attention, 消融变体 mode=lo_only) on P2.
+# YOLO11m-p2 + WBR (wavelet band reconstruction; mode=lo_only) on P2.
 # WBR = Haar 小波分高/低频(作 K/V) × 空间分支 CoordAtt(下采样作方向 Query) 轴向交叉注意力
 #        + 可学习频带门控 γ_lo/γ_hi + IWT 重建 + 残差。通道保持；index 20 drop-in 替换 MCA，
-#        其余结构与 yolo11m-p2-mca.yaml 完全一致以保证同位公平消融。
+#        其余结构与 yolo11m-p2-mca.yaml 保持一致，便于同位置比较。
 nc: 10
 scales:
   m: [0.50, 1.00, 512]
@@ -31,7 +31,7 @@ head:
   - [-1, 1, nn.Upsample, [None, 2, "nearest"]]   # 17
   - [[-1, 2], 1, Concat, [1]]                     # 18
   - [-1, 2, C3k2, [128, False]]                   # 19  P2/4-xsmall C3k2
-  - [-1, 1, WBR, [128, 8, "lo_only"]]                          # 20  WBR on P2 features (本工作核心创新)
+  - [-1, 1, WBR, [128, 8, "lo_only"]]                          # 20  WBR on P2 features, low-band-only variant
 
   - [-1, 1, Conv, [128, 3, 2]]                    # 21  down P2 -> P3
   - [[-1, 16], 1, Concat, [1]]                    # 22  cat head P3 TD

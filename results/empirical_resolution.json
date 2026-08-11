@@ -1,0 +1,28 @@
+{
+  "comparison": "V02_p2 - V01_baseline",
+  "metric": "AP50-95",
+  "seeds": [
+    1,
+    2,
+    42
+  ],
+  "paired_effects": [
+    0.0017868833526729078,
+    0.0035742202571845683,
+    -0.013701891429057256
+  ],
+  "n_pairs": 3,
+  "degrees_of_freedom": 2,
+  "mean_effect": -0.0027802626063999267,
+  "sample_standard_deviation": 0.009500532901236742,
+  "standard_error": 0.00548513522797393,
+  "alpha_two_sided": 0.05,
+  "t_critical": 4.302652729696142,
+  "confidence_half_width": 0.0236006320613945,
+  "target_power": 0.8,
+  "mde_method": "exact noncentral-t power conditional on observed sample SD",
+  "noncentrality_at_mde": 5.653489266131703,
+  "minimum_detectable_effect": 0.031010153134631485,
+  "source_csv": "results\\core_3seed_testdev_maxdets100.csv",
+  "source_sha256": "db42ca1161608f705c50562dfece0385a4e1e0e3891014efb1995c76ea8ab838"
+}

@@ -1,0 +1,57 @@
+{
+  "analysis": "checkpoint-conditional paired sequence bootstrap",
+  "output_csv": "core_paired_bootstrap_multimetric_n1000.csv",
+  "output_csv_sha256": "6989f3693fcd7b916123b251a9ae0da6b723c52a25ae2ea43554e5d9dad96c8b",
+  "units": "AP fraction; multiply by 100 for percentage points",
+  "metrics": [
+    "AP50-95",
+    "AP50",
+    "AP_S"
+  ],
+  "pair_direction": "first run minus second run",
+  "dataset": {
+    "split": "VisDrone2019-DET test-dev",
+    "n_images": 1610,
+    "n_sequences": 61,
+    "missing_labels_allowed": false
+  },
+  "evaluator": {
+    "implementation": "pycocotools COCOeval with generalized direct accumulator",
+    "useCats": 1,
+    "max_dets": 100,
+    "max_dets_scope": "per image-category",
+    "prediction_cache_max_det": 300,
+    "prediction_cache_max_det_scope": "class-agnostic total per image"
+  },
+  "bootstrap": {
+    "sampling_unit": "video sequence",
+    "with_replacement": true,
+    "n_resamples": 1000,
+    "random_seed": 42,
+    "same_resamples_for_each_pair": true,
+    "confidence_interval": "two-sided 95% percentile interval (2.5th and 97.5th percentiles)",
+    "interpretation": "conditional on the two fixed checkpoints; quantifies test-sequence sampling, not between-training-seed variation"
+  },
+  "fast_path_validation": {
+    "file": "core_paired_bootstrap_multimetric_n1000_fast_path_validation.json",
+    "file_sha256": "64ce3ca3ff340517b3971e780f08369d4ad1b98e4cbf4e61c686cdeb45b4be19",
+    "validation_run": "V01_baseline_s1",
+    "random_resamples_checked": 5,
+    "bootstrap_indices_zero_based": [202, 299, 518, 579, 666],
+    "tolerance": 1e-06,
+    "max_absolute_diff": 6.978157252035544e-08,
+    "max_absolute_diff_by_metric": {
+      "AP50-95": 6.978157252035544e-08,
+      "AP50": 2.9479484853212057e-08,
+      "AP_S": 6.814956657330562e-08
+    }
+  },
+  "authoritative_point_source": {
+    "file": "core_3seed_testdev_maxdets100.csv",
+    "file_sha256": "db42ca1161608f705c50562dfece0385a4e1e0e3891014efb1995c76ea8ab838"
+  },
+  "published_script_sha256": {
+    "scripts/paired_bootstrap.py": "5fd3d9e9e19feffd4822cc20fd38f47460372c7f830e4d78220f5e564201c25d",
+    "scripts/seq_bootstrap.py": "e1fbe40f18f2b3a5f86f7fc18cdf8cb1162bba805bc2e99a3b746be2a513c0ea"
+  }
+}

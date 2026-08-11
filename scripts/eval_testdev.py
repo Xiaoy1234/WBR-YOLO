@@ -8,10 +8,11 @@ Produces the point estimates behind the manuscript's main tables:
   * ``canonical_3seed.csv``    per-configuration mean and sample standard deviation
                                across matched seeds
 
-Every number comes from one evaluator (pycocotools) at one detection limit, so values
-in these two files may be compared with each other. They may NOT be compared with
-Ultralytics validator output: on the same seed-42 baseline checkpoint the two
-conventions differ by roughly 0.02 AP50-95.
+Every number comes from one pycocotools workflow at one detection limit, so values in
+these two files may be compared with each other. They may NOT be compared directly
+with the archived Ultralytics workflow output: the two workflows generated separate
+predictions and differ by roughly 0.02 AP50-95 on the same seed-42 baseline checkpoint.
+That complete-workflow difference does not isolate evaluator-code effects.
 
 Examples
 --------
@@ -90,7 +91,9 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     images = S.list_images(args.images)
-    gt_dict, img_seq = S.build_gt(images)
+    strict_split = not args.allow_nonstandard_split
+    gt_dict, img_seq = S.build_gt(images, strict_labels=strict_split)
+    S.validate_visdrone_testdev(images, img_seq, strict=strict_split)
     samples, nseq = S.bootstrap_samples(img_seq, args.nboot, args.boot_seed)
     print(f"=== VisDrone test-dev: {len(images)} images / {nseq} sequences ===")
     print(f"    evaluator=pycocotools  maxDets={args.max_dets}  "
@@ -103,7 +106,10 @@ def main():
     points = {}
     checked = False
     for run in runs:
-        preds = S.load_or_predict(run, images, args.cache, args.runs, imgsz=args.imgsz)
+        preds = S.load_or_predict(
+            run, images, args.cache, args.runs, imgsz=args.imgsz,
+            max_det=args.prediction_max_det, scoring_max_dets=args.max_dets,
+        )
         ev = S.make_eval(gt_dict, preds, max_dets=args.max_dets)
         st = S.full_stats(ev)
         if not checked:                     # verify the custom accumulate once
@@ -149,15 +155,18 @@ def main():
             def ms(key, _got=got):
                 vals = [g[key] for _, g in _got]
                 # Sample standard deviation (n-1), matching the manuscript.
-                return statistics.mean(vals), (statistics.stdev(vals) if len(vals) > 1 else 0.0)
+                return statistics.mean(vals), (statistics.stdev(vals) if len(vals) > 1 else None)
+
+            def fmt(value):
+                return "" if value is None else f"{value:.4f}"
 
             m50, s50 = ms("map50")
             m, s = ms("map")
             msm, ssm = ms("ap_s")
             w.writerow([b, RUN_LABELS.get(b, b), args.max_dets, len(got),
                         ",".join(str(sd) for sd, _ in got),
-                        f"{m50:.4f}", f"{s50:.4f}", f"{m:.4f}", f"{s:.4f}",
-                        f"{msm:.4f}", f"{ssm:.4f}"])
+                        f"{m50:.4f}", fmt(s50), f"{m:.4f}", fmt(s),
+                        f"{msm:.4f}", fmt(ssm)])
     print(f"[write] {f2}")
 
 

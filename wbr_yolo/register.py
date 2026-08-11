@@ -1,10 +1,11 @@
-"""Register WBR as an Ultralytics YAML base module."""
+"""Register manuscript modules as Ultralytics YAML base modules."""
 
 from __future__ import annotations
 
 import ast
 import inspect
 
+from .mca import MCA
 from .wbr import WBR
 
 
@@ -12,7 +13,7 @@ _REGISTERED = False
 
 
 def register_wbr() -> None:
-    """Install WBR into Ultralytics 8.4.37's model parser."""
+    """Install WBR and the V08 comparator into Ultralytics 8.4.37's parser."""
     global _REGISTERED
     if _REGISTERED:
         return
@@ -20,6 +21,7 @@ def register_wbr() -> None:
     import ultralytics.nn.tasks as tasks
 
     tasks.WBR = WBR
+    tasks.MCA = MCA
     source_path = inspect.getsourcefile(tasks)
     if source_path is None:
         raise RuntimeError("Unable to locate ultralytics.nn.tasks source")
@@ -33,7 +35,10 @@ def register_wbr() -> None:
         raise RuntimeError("Unable to locate Ultralytics parse_model")
 
     anchor = "base_modules = frozenset(\n        {\n            Classify,"
-    replacement = "base_modules = frozenset(\n        {\n            WBR,\n            Classify,"
+    replacement = (
+        "base_modules = frozenset(\n        {\n"
+        "            WBR,\n            MCA,\n            Classify,"
+    )
     if anchor not in parse_source:
         raise RuntimeError(
             "Ultralytics parse_model layout has changed; use ultralytics==8.4.37"
@@ -41,5 +46,6 @@ def register_wbr() -> None:
 
     namespace = vars(tasks)
     namespace["WBR"] = WBR
+    namespace["MCA"] = MCA
     exec(parse_source.replace(anchor, replacement), namespace)
     _REGISTERED = True
